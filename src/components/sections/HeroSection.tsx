@@ -17,7 +17,7 @@ import { trackEvent } from "@/lib/analytics";
 import { EASE_PREMIUM } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { GlassSurface } from "@/components/ui/glass-surface";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 
 type PreviewTab = "saas" | "api" | "system";
@@ -178,14 +178,7 @@ export function HeroSection() {
             />
 
             {/* Main Glass Architecture Workbench */}
-            <GlassSurface
-              borderRadius={24}
-              distortionScale={-165}
-              blueOffset={18}
-              greenOffset={8}
-              saturation={1.65}
-              contentClassName="p-4 sm:p-5"
-            >
+            <LiquidGlass variant="elevated" className="rounded-3xl p-4 sm:p-5">
               {/* Window Chrome + Interactive Mode Switcher */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
                 <div className="flex items-center gap-2">
@@ -403,7 +396,7 @@ export function HeroSection() {
                   </div>
                 ) : null}
               </div>
-            </GlassSurface>
+            </LiquidGlass>
 
             {/* Floating Glass Depth Satellite (Bottom-Left) */}
             <motion.div
@@ -412,25 +405,21 @@ export function HeroSection() {
               transition={{ duration: 0.65, delay: 0.36, ease: EASE_PREMIUM }}
               className="mt-4 sm:absolute sm:-bottom-5 sm:-left-6 sm:mt-0 sm:w-[244px]"
             >
-              <GlassSurface
-                borderRadius={16}
-                distortionScale={-125}
-                blueOffset={14}
-                greenOffset={6}
-                contentClassName="flex items-center gap-3 px-4 py-3"
-              >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-badge-border)] bg-[var(--accent-badge-bg)] text-[var(--accent-text)]">
-                  <Sparkles className="h-4 w-4" />
+              <LiquidGlass variant="surface" className="rounded-2xl px-4 py-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-badge-border)] bg-[var(--accent-badge-bg)] text-[var(--accent-text)]">
+                    <Sparkles className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-[var(--fg-primary)]">
+                      Bespoke Engineering
+                    </p>
+                    <p className="text-[11px] text-[var(--fg-body)]">
+                      Zero templates · Direct senior team
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-semibold text-[var(--fg-primary)]">
-                    Bespoke Engineering
-                  </p>
-                  <p className="text-[11px] text-[var(--fg-body)]">
-                    Zero templates · Direct senior team
-                  </p>
-                </div>
-              </GlassSurface>
+              </LiquidGlass>
             </motion.div>
           </motion.div>
         </div>

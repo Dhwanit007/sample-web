@@ -18,7 +18,7 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { GlassSurface } from "@/components/ui/glass-surface";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 interface FormState {
@@ -196,74 +196,58 @@ export function ContactSection() {
             />
 
             <div className="space-y-3.5">
-              <GlassSurface
-                borderRadius={16}
-                distortionScale={-120}
-                blueOffset={12}
-                greenOffset={5}
-                contentClassName="flex items-start gap-3.5 p-4"
-              >
-                <Mail className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[var(--accent-text)]" />
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-muted)]">
-                    Direct Email (Placeholder)
-                  </p>
-                  <a
-                    href={`mailto:${AGENCY_CONFIG.contact.email}`}
-                    className="mt-0.5 inline-block text-sm font-medium text-[var(--fg-primary)] transition hover:text-[var(--accent-text)]"
-                  >
-                    {AGENCY_CONFIG.contact.email}
-                  </a>
+              <LiquidGlass variant="surface" className="rounded-2xl p-4">
+                <div className="flex items-start gap-3.5">
+                  <Mail className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[var(--accent-text)]" />
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-muted)]">
+                      Direct Email (Placeholder)
+                    </p>
+                    <a
+                      href={`mailto:${AGENCY_CONFIG.contact.email}`}
+                      className="mt-0.5 inline-block text-sm font-medium text-[var(--fg-primary)] transition hover:text-[var(--accent-text)]"
+                    >
+                      {AGENCY_CONFIG.contact.email}
+                    </a>
+                  </div>
                 </div>
-              </GlassSurface>
+              </LiquidGlass>
 
-              <GlassSurface
-                borderRadius={16}
-                distortionScale={-120}
-                blueOffset={12}
-                greenOffset={5}
-                contentClassName="flex items-start gap-3.5 p-4"
-              >
-                <Clock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[var(--accent-text)]" />
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-muted)]">
-                    Response Cadence
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-[var(--fg-primary)]">
-                    {AGENCY_CONFIG.contact.responseTime}
-                  </p>
+              <LiquidGlass variant="surface" className="rounded-2xl p-4">
+                <div className="flex items-start gap-3.5">
+                  <Clock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[var(--accent-text)]" />
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-muted)]">
+                      Response Cadence
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-[var(--fg-primary)]">
+                      {AGENCY_CONFIG.contact.responseTime}
+                    </p>
+                  </div>
                 </div>
-              </GlassSurface>
+              </LiquidGlass>
 
-              <GlassSurface
-                borderRadius={16}
-                distortionScale={-120}
-                blueOffset={12}
-                greenOffset={5}
-                contentClassName="flex items-start gap-3.5 p-4"
-              >
-                <Globe className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[var(--accent-text)]" />
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-muted)]">
-                    Delivery Model
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-[var(--fg-primary)]">
-                    {AGENCY_CONFIG.contact.location}
-                  </p>
+              <LiquidGlass variant="surface" className="rounded-2xl p-4">
+                <div className="flex items-start gap-3.5">
+                  <Globe className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[var(--accent-text)]" />
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-muted)]">
+                      Delivery Model
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-[var(--fg-primary)]">
+                      {AGENCY_CONFIG.contact.location}
+                    </p>
+                  </div>
                 </div>
-              </GlassSurface>
+              </LiquidGlass>
             </div>
           </div>
 
           {/* Right Functional Glass Inquiry Form */}
           <div className="lg:col-span-7">
-            <GlassSurface
-              borderRadius={24}
-              distortionScale={-160}
-              blueOffset={18}
-              greenOffset={8}
-              saturation={1.6}
-              contentClassName="p-6 sm:p-8 lg:p-10"
+            <LiquidGlass
+              variant="elevated"
+              className="rounded-3xl p-6 sm:p-8 lg:p-10"
             >
               {status === "success" ? (
                 <div
@@ -548,7 +532,7 @@ export function ContactSection() {
                   </div>
                 </form>
               )}
-            </GlassSurface>
+            </LiquidGlass>
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { WHY_CHOOSE_US } from "@/data/agency";
 import { EASE_PREMIUM, VIEWPORT_ONCE } from "@/lib/motion";
-import { GlassSurface } from "@/components/ui/glass-surface";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const PILLAR_ICONS = [
@@ -45,13 +45,7 @@ export function WhyChooseUsSection() {
             />
 
             <div className="mt-8">
-              <GlassSurface
-                borderRadius={16}
-                distortionScale={-130}
-                blueOffset={14}
-                greenOffset={6}
-                contentClassName="p-5"
-              >
+              <LiquidGlass variant="surface" className="rounded-2xl p-5">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-text)]">
                   Operating Principle
                 </p>
@@ -60,7 +54,7 @@ export function WhyChooseUsSection() {
                   clean component composition, automated lint/build checks, and
                   zero hidden vendor lock-in.
                 </p>
-              </GlassSurface>
+              </LiquidGlass>
             </div>
           </div>
 

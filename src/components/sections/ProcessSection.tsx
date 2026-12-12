@@ -8,7 +8,7 @@ import { PROCESS_STEPS } from "@/data/agency";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { GlassSurface } from "@/components/ui/glass-surface";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function ProcessSection() {
@@ -136,14 +136,9 @@ export function ProcessSection() {
         </div>
 
         {/* Active Phase Detail Glass Panel */}
-        <GlassSurface
-          borderRadius={24}
-          distortionScale={-155}
-          blueOffset={16}
-          greenOffset={7}
-          saturation={1.6}
-          className="mt-8"
-          contentClassName="p-6 sm:p-8 lg:p-10"
+        <LiquidGlass
+          variant="elevated"
+          className="mt-8 rounded-3xl p-6 sm:p-8 lg:p-10"
         >
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
@@ -191,7 +186,7 @@ export function ProcessSection() {
               </ul>
             </div>
           </div>
-        </GlassSurface>
+        </LiquidGlass>
       </div>
     </section>
   );

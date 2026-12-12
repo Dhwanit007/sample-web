@@ -4,20 +4,16 @@ import { ArrowRight, CalendarCheck2 } from "lucide-react";
 import { AGENCY_CONFIG } from "@/data/agency";
 import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
-import { GlassSurface } from "@/components/ui/glass-surface";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 
 export function CtaSection() {
   return (
     <section aria-label="Start a project call to action" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <GlassSurface
-          borderRadius={32}
-          distortionScale={-170}
-          blueOffset={20}
-          greenOffset={9}
-          saturation={1.65}
-          contentClassName="relative px-6 py-14 text-center sm:px-12 sm:py-20"
+        <LiquidGlass
+          variant="elevated"
+          className="relative rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-20"
         >
           {/* Ambient glass refraction spheres */}
           <div
@@ -70,7 +66,7 @@ export function CtaSection() {
               </Button>
             </div>
           </div>
-        </GlassSurface>
+        </LiquidGlass>
       </div>
     </section>
   );

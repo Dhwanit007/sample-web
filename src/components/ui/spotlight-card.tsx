@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { GlassSurface } from "@/components/ui/glass-surface";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { cn } from "@/lib/utils";
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -11,8 +11,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Cursor-tracking React Bits GlassSurface card with edge refraction,
- * RGB dispersion, and radial cursor light falloff.
+ * Apple Liquid Glass card with zero-rerender CSS-variable specular cursor sheen.
  */
 export function SpotlightCard({
   children,
@@ -22,51 +21,44 @@ export function SpotlightCard({
   ...props
 }: SpotlightCardProps) {
   const cardRef = React.useRef<HTMLDivElement>(null);
-  const [position, setPosition] = React.useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = React.useState(0);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setPosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+    const node = cardRef.current;
+    if (!node) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const rect = node.getBoundingClientRect();
+    node.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    node.style.setProperty("--my", `${e.clientY - rect.top}px`);
   };
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setOpacity(1)}
-      onMouseLeave={() => setOpacity(0)}
       className="group relative h-full rounded-2xl"
       {...props}
     >
-      <GlassSurface
-        height="100%"
-        borderRadius={16}
-        distortionScale={elevated ? -165 : -130}
-        blueOffset={elevated ? 18 : 12}
-        greenOffset={elevated ? 8 : 5}
-        blur={11}
-        saturation={elevated ? 1.65 : 1.45}
-        className="h-full"
-        contentClassName={cn("relative z-10 h-full", className)}
+      <LiquidGlass
+        variant={elevated ? "elevated" : "surface"}
+        className="h-full rounded-2xl"
       >
-        {/* Dynamic radial cursor spotlight */}
+        {/* Dynamic radial specular sheen (desktop hover only, zero React re-renders) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-500"
+          className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
-            opacity,
-            background: `radial-gradient(460px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 65%)`,
+            background: `radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), ${spotlightColor}, transparent 65%)`,
           }}
         />
-        <div className="relative z-10 flex h-full flex-col justify-between">
+        <div
+          className={cn(
+            "relative z-10 flex h-full flex-col justify-between",
+            className
+          )}
+        >
           {children}
         </div>
-      </GlassSurface>
+      </LiquidGlass>
     </div>
   );
 }

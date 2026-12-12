@@ -15,7 +15,7 @@ import { trackEvent } from "@/lib/analytics";
 import { EASE_PREMIUM, VIEWPORT_ONCE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { GlassSurface } from "@/components/ui/glass-surface";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import {
   Dialog,
   DialogContent,
@@ -222,13 +222,9 @@ export function ProjectsSection() {
               }}
               className="group"
             >
-              <GlassSurface
-                borderRadius={24}
-                distortionScale={-150}
-                blueOffset={16}
-                greenOffset={7}
-                saturation={1.55}
-                contentClassName="p-5 sm:p-7 lg:p-8"
+              <LiquidGlass
+                variant="surface"
+                className="rounded-3xl p-5 sm:p-7 lg:p-8"
               >
                 <div className="grid items-center gap-8 lg:grid-cols-12">
                 {/* Visual Preview Frame */}
@@ -319,7 +315,7 @@ export function ProjectsSection() {
                   </div>
                 </div>
               </div>
-              </GlassSurface>
+              </LiquidGlass>
             </motion.article>
           ))}
         </div>
